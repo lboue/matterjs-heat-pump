@@ -1,6 +1,7 @@
 /* Shared simulator UI: socket connection, Settings tab, forecast timeline and formatting helpers. */
 
-export const socket = io();
+// Relative path so the UI also works behind a reverse proxy sub-path (Home Assistant Ingress).
+export const socket = io({ path: new URL("socket.io", location.href).pathname });
 
 /** Sends a UI action to the simulator and shows any error. */
 export function act(name, args = {}) {

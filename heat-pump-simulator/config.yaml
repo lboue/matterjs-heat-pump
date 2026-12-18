@@ -1,0 +1,23 @@
+name: Matter Heat Pump Simulator
+version: "0.1.0"
+slug: matterjs_heat_pump
+description: Matter.js air-source heat pump simulator with Device Energy Management forecasts
+url: https://github.com/lboue/matterjs-heat-pump
+arch:
+  - aarch64
+  - amd64
+init: false
+startup: application
+boot: auto
+# Matter needs mDNS (multicast) and IPv6 on the LAN, so the app runs on the host network.
+host_network: true
+ingress: true
+ingress_port: 5001
+panel_icon: mdi:heat-pump
+panel_title: Heat Pump
+options:
+  matter_port: 5541
+  log_level: info
+schema:
+  matter_port: port
+  log_level: list(fatal|error|warn|notice|info|debug)

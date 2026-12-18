@@ -24,6 +24,16 @@ Open the UI at `http://localhost:5001`. Every asset (Bootstrap, socket.io and th
 
 `npm run build` compiles to `dist/`, and `npm start` runs the compiled build.
 
+## Home Assistant app
+
+The simulator can be installed as a Home Assistant app (add-on):
+
+1. In Home Assistant, go to **Settings → Apps → App store**, open the **⋮** menu and choose **Repositories**.
+2. Add `https://github.com/lboue/matterjs-heat-pump`.
+3. Install **Matter Heat Pump Simulator**, start it and click **Open Web UI**.
+
+The app builds on the Home Assistant host from the repository's `main` branch (see [heat-pump-simulator/Dockerfile](heat-pump-simulator/Dockerfile)). It runs on the host network for Matter discovery, serves the UI through Ingress and keeps its storage in `/data`. Raise `version` in [heat-pump-simulator/config.yaml](heat-pump-simulator/config.yaml) so that Home Assistant offers an update and rebuilds the image. Setup and options are described in [heat-pump-simulator/DOCS.md](heat-pump-simulator/DOCS.md).
+
 ## Commissioning
 
 | | |
