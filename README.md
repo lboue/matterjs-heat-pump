@@ -18,7 +18,7 @@ Open the UI at `http://localhost:5001`. Every asset (Bootstrap, socket.io and th
 | Setting | Default | Environment variable |
 |---|---|---|
 | Web UI port | 5001 | `WEB_PORT` |
-| Matter port | 5541 | `MATTER_PORT` |
+| Matter port | 5541 (next free port if in use) | `MATTER_PORT` |
 | Storage | `./.matter-storage` | `MATTER_STORAGE_PATH` |
 | Log level | `info` | `MATTER_LOG_LEVEL` |
 

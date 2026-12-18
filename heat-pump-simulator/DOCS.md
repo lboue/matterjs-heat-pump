@@ -24,7 +24,7 @@ To pair with another controller as well, use **Open commissioning window** in th
 
 | Option | Default | Description |
 |---|---|---|
-| `matter_port` | `5541` | UDP port of the Matter node. It must differ from the Matter Server app's port (5540). |
+| `matter_port` | `5541` | UDP port of the Matter node. If it is in use, the next free port is used and logged. |
 | `log_level` | `info` | matter.js log level. |
 
 ## Networking
