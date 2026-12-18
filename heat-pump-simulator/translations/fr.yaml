@@ -1,7 +1,7 @@
 configuration:
   matter_port:
     name: Port Matter
-    description: Port UDP du nœud Matter. Il doit être différent de celui de l'app Matter Server (5540).
+    description: Port UDP du nœud Matter. S'il est occupé, le port libre suivant est utilisé.
   log_level:
     name: Niveau de log
     description: Niveau de log de matter.js.

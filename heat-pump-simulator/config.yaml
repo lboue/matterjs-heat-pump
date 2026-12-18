@@ -1,5 +1,5 @@
 name: Matter Heat Pump Simulator
-version: "0.1.0"
+version: "0.1.1"
 slug: matterjs_heat_pump
 description: Matter.js air-source heat pump simulator with Device Energy Management forecasts
 url: https://github.com/lboue/matterjs-heat-pump

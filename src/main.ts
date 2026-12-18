@@ -6,9 +6,11 @@ import { Settings } from "./shared/settings.js";
 import { HeatPump, HeatPumpMode, HeatPumpSettings } from "./sim/heatpump.js";
 import { addEndpoints, bindEndpoints } from "./matter/device.js";
 import { startWebServer } from "./web/server.js";
+import { findFreeMatterPort } from "./shared/port.js";
 
 const WEB_PORT = Number(process.env.WEB_PORT ?? 5001);
-const MATTER_PORT = Number(process.env.MATTER_PORT ?? 5541);
+// Falls back to the next free port when another program (on a shared host network, say) holds this one.
+const MATTER_PORT = await findFreeMatterPort(Number(process.env.MATTER_PORT ?? 5541));
 
 // The first forecast assumes a 21 °C target with 8 °C outside.
 const settings = new Settings<HeatPumpSettings>(join(STORAGE_PATH, "simulator.json"), {

@@ -1,7 +1,7 @@
 configuration:
   matter_port:
     name: Matter port
-    description: UDP port the Matter node listens on. Keep it different from the Matter Server app (5540).
+    description: UDP port the Matter node listens on. If it is in use, the next free port is used.
   log_level:
     name: Log level
     description: matter.js log level.
