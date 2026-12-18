@@ -12,7 +12,8 @@ boot: auto
 # Matter needs mDNS (multicast) and IPv6 on the LAN, so the app runs on the host network.
 host_network: true
 ingress: true
-ingress_port: 5001
+# 0: the Supervisor picks a free host port at each start; run.sh reads it back.
+ingress_port: 0
 panel_icon: mdi:heat-pump
 panel_title: Heat Pump
 options:

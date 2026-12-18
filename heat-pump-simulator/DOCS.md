@@ -29,7 +29,7 @@ To pair with another controller as well, use **Open commissioning window** in th
 
 ## Networking
 
-The app runs on the host network: Matter discovery relies on mDNS and IPv6 on the local network. The web UI listens on port 5001 of the host.
+The app runs on the host network: Matter discovery relies on mDNS and IPv6 on the local network. The web UI listens on a free host port that the Supervisor picks at each start, so it cannot collide with another service; reach it through Ingress (the **Open Web UI** button or the sidebar), not through a fixed port.
 
 ## Data
 

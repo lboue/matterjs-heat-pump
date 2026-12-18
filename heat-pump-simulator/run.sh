@@ -10,10 +10,19 @@ option() {
 MATTER_PORT="$(option matter_port)"
 MATTER_LOG_LEVEL="$(option log_level)"
 
-export WEB_PORT=5001  # must match ingress_port in config.yaml
+# config.yaml sets ingress_port: 0, so the Supervisor assigns the web UI port; ask it which one.
+ingress_port() {
+    node -e 'fetch("http://supervisor/addons/self/info", { headers: { Authorization: "Bearer " + process.env.SUPERVISOR_TOKEN } }).then((r) => r.json()).then((j) => { const p = j && j.data && j.data.ingress_port; if (p) process.stdout.write(String(p)); }).catch(() => {});' 2>/dev/null || true
+}
+WEB_PORT="$(ingress_port)"
+if [ -z "$WEB_PORT" ]; then
+    echo "Could not read the ingress port from the Supervisor" >&2
+    exit 1
+fi
+export WEB_PORT
 export MATTER_PORT="${MATTER_PORT:-5541}"
 export MATTER_LOG_LEVEL="${MATTER_LOG_LEVEL:-info}"
 export MATTER_STORAGE_PATH=/data/matter-storage
 
-echo "Starting heat pump simulator (Matter port ${MATTER_PORT}, log level ${MATTER_LOG_LEVEL})"
+echo "Starting heat pump simulator (web port ${WEB_PORT}, Matter port ${MATTER_PORT}, log level ${MATTER_LOG_LEVEL})"
 exec node /app/dist/main.js
